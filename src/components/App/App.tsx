@@ -26,6 +26,7 @@ export default function App() {
   const { data, isLoading, isError } = useQuery<fetchNotesResponseProps>({
     queryKey: ["notes", page, searchQuery],
     queryFn: () => fetchNotes(page, searchQuery),
+    placeholderData: (previousData) => previousData,
   });
 
   const notes = data?.notes || [];
